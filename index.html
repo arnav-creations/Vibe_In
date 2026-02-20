@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeIn</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="screen active">
+        <div class="auth-box">
+            <h1 class="logo">VibeIn</h1>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <form id="signup-form" class="hidden">
+                <input type="text" id="signup-username" placeholder="Username" required>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            <p id="toggle-auth">Don't have an account? <span>Create Account</span></p>
+        </div>
+    </div>
+
+    <div id="home-screen" class="screen">
+        <header>
+            <div class="user-profile" id="open-profile">
+                <div class="avatar-circle"></div>
+                <h2 id="my-username">Loading...</h2>
+            </div>
+            <div class="header-actions">
+                <i class="ri-search-line" id="open-search" title="Search Users"></i>
+                <i class="ri-group-line" id="open-create-group" title="Create Group"></i>
+            </div>
+        </header>
+
+        <div id="search-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h3>Search Users</h3>
+                    <i class="ri-close-line close-overlay"></i>
+                </div>
+                <input type="text" id="user-search" placeholder="Type username...">
+                <div id="search-results"></div>
+            </div>
+        </div>
+
+        <div id="group-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h3>New Group</h3>
+                    <i class="ri-close-line close-overlay"></i>
+                </div>
+                <input type="text" id="group-name-input" placeholder="Group Name">
+                <input type="text" id="group-member-search" placeholder="Add members (search username)...">
+                <div id="group-members-list"></div>
+                <button id="create-group-btn" class="btn-primary">Create Group</button>
+            </div>
+        </div>
+
+        <div id="profile-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h3>My Profile</h3>
+                    <i class="ri-close-line close-overlay"></i>
+                </div>
+                <label>Username</label>
+                <input type="text" id="edit-username-input">
+                <button id="save-username-btn" class="btn-primary">Save Changes</button>
+                <hr style="margin: 20px 0; border-color: #333;">
+                <button id="logout-btn" class="btn-danger">Logout</button>
+                <button id="delete-account-btn" class="btn-danger">Delete Account</button>
+            </div>
+        </div>
+
+        <div id="contacts-container">
+            </div>
+    </div>
+
+    <div id="chat-screen" class="screen">
+        <div class="chat-bg-animation"></div> 
+        
+        <div class="chat-header">
+            <i class="ri-arrow-left-line" id="back-to-home"></i>
+            <div class="chat-info">
+                <h3 id="chat-title">Chat</h3>
+            </div>
+        </div>
+
+        <div id="messages-area"></div>
+
+        <div class="chat-input-area">
+            <label for="file-upload" class="icon-btn"><i class="ri-attachment-2"></i></label>
+            <input type="file" id="file-upload" hidden>
+            <input type="text" id="message-input" placeholder="Type a message...">
+            <button id="send-btn" class="icon-btn"><i class="ri-send-plane-fill"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

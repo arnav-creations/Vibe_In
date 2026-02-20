@@ -1,0 +1,137 @@
+:root {
+    --bg: #0f0f12;
+    --primary: #7058ff;
+    --text: #ffffff;
+    --block-bg: #1c1c21;
+    --danger: #ff4757;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
+
+.hidden { display: none !important; }
+.screen { display: none; height: 100%; width: 100%; position: absolute; top: 0; left: 0; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* --- AUTH (Unchanged) --- */
+#auth-screen { justify-content: center; align-items: center; background: radial-gradient(circle at top, #2d3436, #000000); }
+.auth-box { width: 90%; max-width: 400px; padding: 2rem; background: rgba(255,255,255,0.05); border-radius: 20px; text-align: center; backdrop-filter: blur(10px); }
+.logo { font-size: 3rem; margin-bottom: 2rem; background: linear-gradient(45deg, #7058ff, #ff4757); -webkit-background-clip: text; color: transparent; }
+input { width: 100%; padding: 12px; margin: 10px 0; background: #2a2a30; border: none; border-radius: 8px; color: white; outline: none; }
+.btn-primary { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.btn-primary:hover { transform: scale(1.02); }
+.btn-danger { width: 100%; padding: 12px; background: var(--danger); color: white; border: none; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+
+/* --- HOME UI --- */
+header { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 15, 18, 0.95); backdrop-filter: blur(5px); z-index: 10; border-bottom: 1px solid #333; }
+.user-profile { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.avatar-circle { width: 35px; height: 35px; background: linear-gradient(135deg, #7058ff, #c56cf0); border-radius: 50%; }
+.header-actions i { font-size: 1.5rem; margin-left: 20px; cursor: pointer; color: #aaa; transition: 0.2s; }
+.header-actions i:hover { color: white; transform: scale(1.1); }
+
+/* --- 3D FALLING CONTACTS --- */
+#contacts-container { flex: 1; padding: 20px; overflow-y: auto; perspective: 1000px; display: flex; flex-direction: column; gap: 15px; padding-bottom: 80px; }
+
+.contact-block {
+    background: linear-gradient(145deg, #232329, #1a1a1e);
+    padding: 25px;
+    border-radius: 20px; /* Round edges */
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    /* 3D look shadows */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4), inset 1px 1px 0 rgba(255,255,255,0.05);
+    
+    /* Animation Start State */
+    opacity: 0;
+    transform: translateY(-100px) rotateX(45deg); 
+    transition: transform 0.2s, background 0.2s;
+}
+
+.contact-block:hover {
+    background: linear-gradient(145deg, #2a2a30, #202025);
+    transform: translateY(-2px) rotateX(0deg) scale(1.01) !important;
+}
+
+/* Fall Animation Class */
+.fall-in {
+    animation: bounceDrop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bounceDrop {
+    0% { opacity: 0; transform: translateY(-100px) rotateX(45deg); }
+    60% { opacity: 1; transform: translateY(20px) rotateX(-10deg); }
+    80% { transform: translateY(-10px) rotateX(5deg); }
+    100% { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+/* Expansion Animation */
+.contact-block.expanding {
+    position: fixed; 
+    top: 50%; left: 50%;
+    width: 100vw; height: 100vh;
+    z-index: 1000;
+    border-radius: 0;
+    animation: expandFull 0.4s ease-in forwards;
+}
+
+@keyframes expandFull {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+.contact-block h3 { font-size: 1.1rem; color: #fff; font-weight: 600; }
+.contact-block p { font-size: 0.85rem; color: #888; margin-top: 5px; }
+
+/* --- OVERLAYS --- */
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 50; display: flex; justify-content: center; align-items: center; }
+.overlay-content { background: #232329; padding: 25px; border-radius: 20px; width: 90%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid #333; }
+.overlay-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.close-overlay { cursor: pointer; font-size: 1.5rem; }
+
+#search-results div { 
+    padding: 15px; 
+    border-bottom: 1px solid #333; 
+    cursor: pointer; 
+    transition: 0.2s; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+#search-results div:hover { 
+    background: #333; 
+    padding-left: 20px;
+}
+/* --- CHAT INTERFACE --- */
+.chat-bg-animation { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+.chat-header { padding: 15px; background: #1a1a1e; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #2a2a30; position: relative; z-index: 2; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+#messages-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; position: relative; z-index: 1; }
+
+.message { max-width: 75%; padding: 12px 18px; border-radius: 18px; font-size: 0.95rem; line-height: 1.4; position: relative; word-wrap: break-word; }
+.msg-sent { align-self: flex-end; background: var(--primary); border-bottom-right-radius: 4px; color: white; box-shadow: 0 4px 15px rgba(112, 88, 255, 0.2); }
+.msg-received { align-self: flex-start; background: #2a2a30; border-bottom-left-radius: 4px; color: #ddd; }
+
+.chat-input-area { padding: 15px; background: #1a1a1e; display: flex; align-items: center; gap: 10px; z-index: 2; border-top: 1px solid #2a2a30; }
+.icon-btn { font-size: 1.4rem; background: none; border: none; color: #888; cursor: pointer; transition: 0.2s; }
+.icon-btn:hover { color: var(--primary); transform: scale(1.1); }
+
+/* --- SHOOTING STAR --- */
+.star {
+    position: absolute;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,1), rgba(255,255,255,0));
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+    transform: rotate(-45deg);
+    opacity: 1;
+    z-index: 0;
+    /* Use 'forwards' to keep end state if needed, but we remove element via JS */
+    animation: shootingStarAnim 0.8s ease-out forwards; 
+}
+
+@keyframes shootingStarAnim {
+    0% { transform: translate(0, 0) rotate(-45deg); width: 0px; opacity: 1; }
+    30% { width: 100px; opacity: 1; }
+    100% { transform: translate(300px, -300px) rotate(-45deg); width: 0px; opacity: 0; }
+}
